@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multifunction Calculator</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#1f4037,#99f2c8);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:15px;
+width:420px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+.section{
+margin-bottom:25px;
+padding:15px;
+border-radius:10px;
+background:#f4f4f4;
+}
+
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+background:#4CAF50;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#388e3c;
+}
+
+input,select{
+width:100%;
+padding:8px;
+margin-top:5px;
+}
+
+.result{
+margin-top:10px;
+font-weight:bold;
+color:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>⚡ Multifunction Calculator</h1>
+
+<!-- TEMPERATURE -->
+<div class="section">
+
+<h3>🌡 Temperature Converter</h3>
+
+<input type="number" id="tempValue" placeholder="Enter temperature">
+
+<select id="tempScale">
+<option value="C">Celsius</option>
+<option value="F">Fahrenheit</option>
+<option value="K">Kelvin</option>
+</select>
+
+<button onclick="convertTemp()">Convert</button>
+
+<div class="result" id="tempResult"></div>
+
+</div>
+
+
+<!-- BMI -->
+<div class="section">
+
+<h3>⚖ BMI Calculator</h3>
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+<input type="number" id="height" placeholder="Height (cm)">
+
+<button onclick="calculateBMI()">Calculate BMI</button>
+
+<div class="result" id="bmiResult"></div>
+
+</div>
+
+
+<!-- CALORIES -->
+<div class="section">
+
+<h3>🍔 Calorie Estimator</h3>
+
+<select id="food">
+<option value="52">Apple</option>
+<option value="89">Banana</option>
+<option value="130">Rice</option>
+<option value="239">Chicken</option>
+<option value="265">Bread</option>
+<option value="266">Pizza</option>
+</select>
+
+<input type="number" id="grams" placeholder="Grams">
+
+<button onclick="calculateCalories()">Calculate Calories</button>
+
+<div class="result" id="calResult"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+// TEMPERATURE
+function convertTemp(){
+
+let value=parseFloat(document.getElementById("tempValue").value)
+let scale=document.getElementById("tempScale").value
+let result=""
+
+if(scale==="C"){
+
+let f=value*9/5+32
+let k=value+273.15
+result=`${value} °C = ${f.toFixed(2)} °F | ${k.toFixed(2)} K`
+
+}
+
+else if(scale==="F"){
+
+let c=(value-32)*5/9
+let k=c+273.15
+result=`${value} °F = ${c.toFixed(2)} °C | ${k.toFixed(2)} K`
+
+}
+
+else{
+
+let c=value-273.15
+let f=c*9/5+32
+result=`${value} K = ${c.toFixed(2)} °C | ${f.toFixed(2)} °F`
+
+}
+
+document.getElementById("tempResult").innerText=result
+
+}
+
+
+// BMI
+function calculateBMI(){
+
+let w=document.getElementById("weight").value
+let h=document.getElementById("height").value/100
+
+let bmi=w/(h*h)
+
+let category=""
+
+if(bmi<18.5) category="Underweight"
+else if(bmi<25) category="Normal"
+else if(bmi<30) category="Overweight"
+else category="Obesity"
+
+document.getElementById("bmiResult").innerText=`BMI: ${bmi.toFixed(2)} (${category})`
+
+}
+
+
+// CALORIES
+function calculateCalories(){
+
+let cal=document.getElementById("food").value
+let grams=document.getElementById("grams").value
+
+let result=(cal*grams)/100
+
+document.getElementById("calResult").innerText=`Calories: ${result.toFixed(2)} kcal`
+
+}
+
+</script>
+
+</body>
+</html>
